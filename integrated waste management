@@ -1,0 +1,86 @@
+#include <stdio.h>
+
+int main()
+{
+    int choice;
+    float biodegradable = 0;
+    float non_biodegradable = 0;
+    float recyclable = 0;
+    float hazardous = 0;
+    float total;
+
+    printf("====================================\n");
+    printf("  INTEGRATED WASTE MANAGEMENT SYSTEM\n");
+    printf("====================================\n");
+
+    do
+    {
+        printf("\nSelect Waste Category:\n");
+        printf("1. Biodegradable Waste\n");
+        printf("2. Non-Biodegradable Waste\n");
+        printf("3. Recyclable Waste\n");
+        printf("4. Hazardous Waste\n");
+        printf("5. View Waste Report\n");
+        printf("6. Exit\n");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch(choice)
+        {
+            case 1:
+                printf("Enter biodegradable waste (in kg): ");
+                scanf("%f", &biodegradable);
+                printf("Waste stored for composting.\n");
+                break;
+
+            case 2:
+                printf("Enter non-biodegradable waste (in kg): ");
+                scanf("%f", &non_biodegradable);
+                printf("Waste sent for safe disposal.\n");
+                break;
+
+            case 3:
+                printf("Enter recyclable waste (in kg): ");
+                scanf("%f", &recyclable);
+                printf("Waste sent for recycling.\n");
+                break;
+
+            case 4:
+                printf("Enter hazardous waste (in kg): ");
+                scanf("%f", &hazardous);
+                printf("Warning: Handle hazardous waste safely!\n");
+                break;
+
+            case 5:
+                total = biodegradable + non_biodegradable
+                        + recyclable + hazardous;
+
+                printf("\n========== WASTE REPORT ==========\n");
+                printf("Biodegradable Waste     : %.2f kg\n", biodegradable);
+                printf("Non-Biodegradable Waste : %.2f kg\n", non_biodegradable);
+                printf("Recyclable Waste        : %.2f kg\n", recyclable);
+                printf("Hazardous Waste         : %.2f kg\n", hazardous);
+                printf("----------------------------------\n");
+                printf("Total Waste Collected   : %.2f kg\n", total);
+                printf("==================================\n");
+
+                printf("\nWaste Management Suggestions:\n");
+                printf("- Compost biodegradable waste.\n");
+                printf("- Recycle plastic, paper and metal.\n");
+                printf("- Reduce single-use plastic.\n");
+                printf("- Dispose hazardous waste safely.\n");
+                break;
+
+            case 6:
+                printf("\nThank you for using our system!\n");
+                break;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+
+    } while(choice != 6);
+
+    return 0;
+}
