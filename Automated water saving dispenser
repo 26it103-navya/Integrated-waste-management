@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main()
+{
+    int sensor;
+
+    printf("AUTOMATIC WATER-SAVING DISPENSER\n");
+
+    printf("Enter sensor value (1 = Hand Detected, 0 = No Hand): ");
+    scanf("%d", &sensor);
+
+    if (sensor == 1)
+    {
+        printf("Hand Detected!\n");
+        printf("Water Dispenser ON\n");
+        printf("Water is flowing...\n");
+    }
+    else
+    {
+        printf("No Hand Detected!\n");
+        printf("Water Dispenser OFF\n");
+        printf("Water Saved!\n");
+    }
+
+    return 0;
+}
